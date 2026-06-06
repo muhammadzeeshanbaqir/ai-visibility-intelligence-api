@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Visibility API Documentation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; color: #1a1a2e; background: #f4f6fb; }
+  .cover { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: white; padding: 70px 60px; min-height: 220px; }
+  .cover h1 { font-size: 32px; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+  .cover p { font-size: 15px; opacity: 0.8; margin-top: 8px; }
+  .cover .badge { display: inline-block; background: #e94560; color: white; padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-top: 16px; }
+  .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+  .toc { background: white; border-radius: 10px; padding: 24px 30px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .toc h2 { font-size: 16px; color: #0f3460; margin-bottom: 14px; border-bottom: 2px solid #e94560; padding-bottom: 8px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { padding: 4px 0; color: #333; font-size: 13px; }
+  .toc li span { color: #e94560; font-weight: 600; }
+  .endpoint-card { background: white; border-radius: 10px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); overflow: hidden; }
+  .endpoint-header { padding: 18px 24px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #f0f0f0; }
+  .method { padding: 5px 14px; border-radius: 6px; font-weight: 700; font-size: 12px; color: white; min-width: 52px; text-align: center; }
+  .method.post { background: #28a745; }
+  .method.get { background: #007bff; }
+  .endpoint-path { font-family: 'Courier New', monospace; font-size: 14px; font-weight: 600; color: #0f3460; }
+  .api-number { background: #0f3460; color: white; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .endpoint-body { padding: 20px 24px; }
+  .description-box { background: #f8f9ff; border-left: 4px solid #0f3460; padding: 12px 16px; border-radius: 0 6px 6px 0; margin-bottom: 18px; font-size: 13px; line-height: 1.6; color: #333; }
+  h3 { font-size: 13px; font-weight: 700; color: #0f3460; margin: 16px 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px; }
+  pre { background: #1a1a2e; color: #a8ff78; padding: 16px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; margin-bottom: 10px; }
+  .key { color: #85c1e9; }
+  .string { color: #f7dc6f; }
+  .number { color: #a8ff78; }
+  .null-val { color: #e74c3c; }
+  .bool { color: #f39c12; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+  th { background: #0f3460; color: white; padding: 9px 12px; text-align: left; font-size: 12px; }
+  td { padding: 8px 12px; border-bottom: 1px solid #eee; font-size: 12px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8f9ff; }
+  .required { background: #e74c3c; color: white; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+  .optional { background: #95a5a6; color: white; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin: 2px; }
+  .tag.high { background: #fde8e8; color: #c0392b; }
+  .tag.medium { background: #fef9e7; color: #d68910; }
+  .tag.low { background: #e8f8f5; color: #1e8449; }
+  .tag.type { background: #eaf3fb; color: #1a5276; }
+  .flow-box { background: #f8f9ff; border: 1px solid #d5e8fb; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+  .flow-step { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .flow-num { background: #e94560; color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .flow-text { font-size: 12px; line-height: 1.6; color: #333; }
+  .flow-text strong { color: #0f3460; }
+  .pipeline-flow { display: flex; align-items: center; gap: 8px; background: #f8f9ff; border-radius: 8px; padding: 14px 18px; margin-bottom: 16px; flex-wrap: wrap; }
+  .pipeline-agent { background: #0f3460; color: white; padding: 6px 14px; border-radius: 6px; font-size: 11px; font-weight: 600; text-align: center; }
+  .pipeline-arrow { color: #e94560; font-size: 18px; font-weight: 700; }
+  .pipeline-desc { font-size: 11px; color: #666; text-align: center; margin-top: 4px; }
+  .status-badge { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .status-200 { background: #d5f5e3; color: #1e8449; }
+  .status-201 { background: #d5f5e3; color: #1e8449; }
+  .base-url-box { background: #1a1a2e; color: #a8ff78; padding: 12px 20px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 13px; margin-bottom: 20px; }
+  .section-divider { height: 3px; background: linear-gradient(90deg, #e94560, #0f3460); border-radius: 2px; margin: 10px 0 20px 0; }
+  .footer { text-align: center; padding: 30px; color: #888; font-size: 12px; }
+  @media print {
+    body { background: white; }
+    .container { padding: 10px; }
+    .endpoint-card { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+    pre { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>AI Visibility &amp; Search Intelligence API</h1>
+  <p>Complete REST API Reference Documentation</p>
+  <p style="margin-top:6px; opacity:0.7;">Base URL: http://localhost:5000/api/v1 &nbsp;|&nbsp; AI Provider: OpenAI GPT-4o-mini &nbsp;|&nbsp; Version: 1.0</p>
+  <div class="badge">6 Endpoints &nbsp;·&nbsp; 3 AI Agents &nbsp;·&nbsp; Flask + SQLAlchemy</div>
+</div>
+
+<div class="container">
+
+  <div style="margin-top:24px; margin-bottom:6px;">
+    <strong style="font-size:13px; color:#0f3460;">Base URL</strong>
+  </div>
+  <div class="base-url-box">http://localhost:5000/api/v1</div>
+  <p style="font-size:12px; color:#666; margin-bottom:20px;">All requests require the header: <code style="background:#eee;padding:2px 5px;border-radius:3px;">Content-Type: application/json</code></p>
+
+  <!-- Table of Contents -->
+  <div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><span>POST</span> /profiles — Create Business Profile</li>
+      <li><span>GET</span> /profiles/{uuid} — Get Profile Details</li>
+      <li><span>POST</span> /profiles/{uuid}/run — Run AI Pipeline (Main Endpoint)</li>
+      <li><span>GET</span> /profiles/{uuid}/queries — Get All Discovered Queries</li>
+      <li><span>GET</span> /profiles/{uuid}/recommendations — Get Content Recommendations</li>
+      <li><span>POST</span> /queries/{uuid}/recheck — Recheck Query Visibility</li>
+    </ol>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════════════════════════════════ API 1 -->
+  <div class="endpoint-card">
+    <div class="endpoint-header">
+      <div class="api-number">1</div>
+      <span class="method post">POST</span>
+      <span class="endpoint-path">/api/v1/profiles</span>
+      <span class="status-badge status-201" style="margin-left:auto;">201 Created</span>
+    </div>
+    <div class="endpoint-body">
+      <div class="description-box">
+        <strong>Create Business Profile</strong> — Creates a new business profile in the system. This is the first and required step before running the AI pipeline. It stores the company name, website domain, industry, a short description, and a list of competitor domains. Once created, the returned <code>profile_uuid</code> is used in all subsequent API calls.
+      </div>
+
+      <h3>Request Body</h3>
+      <pre>{
+  <span class="key">"name"</span>: <span class="string">"Surfer SEO"</span>,
+  <span class="key">"domain"</span>: <span class="string">"surferseo.com"</span>,
+  <span class="key">"industry"</span>: <span class="string">"SEO Software"</span>,
+  <span class="key">"description"</span>: <span class="string">"AI-powered content optimization tool for SEO professionals"</span>,
+  <span class="key">"competitors"</span>: [<span class="string">"clearscope.io"</span>, <span class="string">"marketmuse.com"</span>, <span class="string">"semrush.com"</span>]
+}</pre>
+
+      <h3>Request Fields</h3>
+      <table>
+        <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+        <tr><td>name</td><td>string</td><td><span class="required">Required</span></td><td>Company or business name</td></tr>
+        <tr><td>domain</td><td>string</td><td><span class="required">Required</span></td><td>Website domain, e.g. surferseo.com</td></tr>
+        <tr><td>industry</td><td>string</td><td><span class="required">Required</span></td><td>Industry category</td></tr>
+        <tr><td>description</td><td>string</td><td><span class="optional">Optional</span></td><td>Short description of what the business does</td></tr>
+        <tr><td>competitors</td><td>array</td><td><span class="optional">Optional</span></td><td>Array of competitor domain strings</td></tr>
+      </table>
+
+      <h3>Response — 201 Created</h3>
+      <pre>{
+  <span class="key">"profile_uuid"</span>: <span class="string">"d75696ee-fe1d-42fc-8462-e0a6db5cc645"</span>,
+  <span class="key">"name"</span>: <span class="string">"Surfer SEO"</span>,
+  <span class="key">"domain"</span>: <span class="string">"surferseo.com"</span>,
+  <span class="key">"status"</span>: <span class="string">"active"</span>,
+  <span class="key">"created_at"</span>: <span class="string">"2026-05-22T12:00:00.000000Z"</span>
+}</pre>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ API 2 -->
+  <div class="endpoint-card">
+    <div class="endpoint-header">
+      <div class="api-number">2</div>
+      <span class="method get">GET</span>
+      <span class="endpoint-path">/api/v1/profiles/{profile_uuid}</span>
+      <span class="status-badge status-200" style="margin-left:auto;">200 OK</span>
+    </div>
+    <div class="endpoint-body">
+      <div class="description-box">
+        <strong>Get Business Profile</strong> — Retrieves the full details of an existing business profile. In addition to the stored profile information (name, domain, industry, competitors), it also returns live statistics: total queries discovered, how many are visible in AI answers, how many are not visible, and the total number of content recommendations generated. Use this endpoint to monitor progress after running the pipeline.
+      </div>
+
+      <h3>URL Example</h3>
+      <pre>GET http://localhost:5000/api/v1/profiles/d75696ee-fe1d-42fc-8462-e0a6db5cc645</pre>
+
+      <h3>Response — 200 OK</h3>
+      <pre>{
+  <span class="key">"profile_uuid"</span>: <span class="string">"d75696ee-fe1d-42fc-8462-e0a6db5cc645"</span>,
+  <span class="key">"name"</span>: <span class="string">"Surfer SEO"</span>,
+  <span class="key">"domain"</span>: <span class="string">"surferseo.com"</span>,
+  <span class="key">"industry"</span>: <span class="string">"SEO Software"</span>,
+  <span class="key">"description"</span>: <span class="string">"AI-powered content optimization tool"</span>,
+  <span class="key">"competitors"</span>: [<span class="string">"clearscope.io"</span>, <span class="string">"marketmuse.com"</span>],
+  <span class="key">"status"</span>: <span class="string">"active"</span>,
+  <span class="key">"created_at"</span>: <span class="string">"2026-05-22T12:00:00.000000Z"</span>,
+  <span class="key">"stats"</span>: {
+    <span class="key">"total_queries"</span>: <span class="number">15</span>,
+    <span class="key">"visible_queries"</span>: <span class="number">4</span>,
+    <span class="key">"not_visible_queries"</span>: <span class="number">11</span>,
+    <span class="key">"total_recommendations"</span>: <span class="number">8</span>
+  }
+}</pre>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ API 3 -->
+  <div class="endpoint-card">
+    <div class="endpoint-header">
+      <div class="api-number">3</div>
+      <span class="method post">POST</span>
+      <span class="endpoint-path">/api/v1/profiles/{profile_uuid}/run</span>
+      <span class="status-badge status-200" style="margin-left:auto;">200 OK</span>
+    </div>
+    <div class="endpoint-body">
+      <div class="description-box">
+        <strong>Run AI Pipeline</strong> — This is the core endpoint of the system. A single call triggers all three AI agents in sequence and returns the complete analysis. The pipeline typically takes 30–60 seconds to complete because the AI processes each query individually. No request body is needed.
+      </div>
+
+      <h3>Pipeline Flow</h3>
+      <div class="pipeline-flow">
+        <div>
+          <div class="pipeline-agent">Agent 1<br>Query Discovery</div>
+          <div class="pipeline-desc">Generates 15 realistic<br>AI search queries</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div>
+          <div class="pipeline-agent">Agent 2<br>Visibility Scoring</div>
+          <div class="pipeline-desc">Checks if domain appears<br>in each AI answer</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div>
+          <div class="pipeline-agent">Agent 3<br>Recommendations</div>
+          <div class="pipeline-desc">Generates content briefs<br>for invisible queries</div>
+        </div>
+      </div>
+
+      <div class="flow-box">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-text"><strong>Agent 1 — Query Discovery:</strong> Uses GPT-4o-mini to generate 15 realistic, commercially-relevant questions that potential customers type into AI assistants (ChatGPT, Perplexity) when evaluating tools in the competitive space. Queries include comparisons, best-of lists, use-case questions, and problem-solution queries.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-text"><strong>Agent 2 — Visibility Scoring:</strong> For each query, the AI simulates what a real AI assistant would respond, then checks whether the target domain is mentioned in that response. It also records the position (1st, 2nd, etc.) and the exact context sentence. Search volume and competitive difficulty are fetched from DataForSEO (or estimated if unavailable).</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-text"><strong>Agent 3 — Content Recommendations:</strong> For the highest-opportunity queries where the domain is not visible, generates specific, actionable content briefs (blog posts, comparison guides, FAQs, etc.) that would improve the domain's presence in AI-generated answers.</div>
+        </div>
+      </div>
+
+      <h3>URL Example</h3>
+      <pre>POST http://localhost:5000/api/v1/profiles/d75696ee-fe1d-42fc-8462-e0a6db5cc645/run</pre>
+      <p style="font-size:12px; color:#666; margin-bottom:12px;">No request body required.</p>
+
+      <h3>Response — 200 OK (Successful Run)</h3>
+      <pre>{
+  <span class="key">"run_uuid"</span>: <span class="string">"28425458-e008-43d7-92b9-393cb42374e0"</span>,
+  <span class="key">"profile_uuid"</span>: <span class="string">"d75696ee-fe1d-42fc-8462-e0a6db5cc645"</span>,
+  <span class="key">"status"</span>: <span class="string">"completed"</span>,
+  <span class="key">"error_message"</span>: <span class="null-val">null</span>,
+  <span class="key">"queries_discovered"</span>: <span class="number">15</span>,
+  <span class="key">"queries_scored"</span>: <span class="number">15</span>,
+  <span class="key">"tokens_used"</span>: <span class="number">12450</span>,
+  <span class="key">"top_3_opportunity_queries"</span>: [
+    {
+      <span class="key">"query_uuid"</span>: <span class="string">"abc123-uuid"</span>,
+      <span class="key">"query_text"</span>: <span class="string">"Best SEO content optimization tool vs Clearscope 2025"</span>,
+      <span class="key">"estimated_search_volume"</span>: <span class="number">1200</span>,
+      <span class="key">"competitive_difficulty"</span>: <span class="number">45</span>,
+      <span class="key">"opportunity_score"</span>: <span class="number">0.87</span>,
+      <span class="key">"commercial_intent_score"</span>: <span class="number">1.0</span>,
+      <span class="key">"domain_visible"</span>: <span class="bool">false</span>,
+      <span class="key">"visibility_status"</span>: <span class="string">"not_visible"</span>,
+      <span class="key">"visibility_position"</span>: <span class="null-val">null</span>,
+      <span class="key">"visibility_context"</span>: <span class="null-val">null</span>
+    }
+  ],
+  <span class="key">"content_recommendations"</span>: [
+    {
+      <span class="key">"recommendation_uuid"</span>: <span class="string">"rec456-uuid"</span>,
+      <span class="key">"content_type"</span>: <span class="string">"comparison_guide"</span>,
+      <span class="key">"title"</span>: <span class="string">"Surfer SEO vs Clearscope 2025: Which Tool Wins for Content Teams?"</span>,
+      <span class="key">"rationale"</span>: <span class="string">"This high-intent query returns results dominated by Clearscope. A detailed comparison with real benchmarks will give AI assistants specific evidence to cite Surfer SEO."</span>,
+      <span class="key">"target_keywords"</span>: [<span class="string">"surfer seo vs clearscope"</span>, <span class="string">"seo content tool comparison"</span>],
+      <span class="key">"priority"</span>: <span class="string">"high"</span>,
+      <span class="key">"word_count_suggestion"</span>: <span class="number">3200</span>,
+      <span class="key">"key_sections"</span>: [<span class="string">"Feature Comparison"</span>, <span class="string">"Pricing"</span>, <span class="string">"Verdict"</span>]
+    }
+  ],
+  <span class="key">"started_at"</span>: <span class="string">"2026-05-22T12:19:32.000000Z"</span>,
+  <span class="key">"completed_at"</span>: <span class="string">"2026-05-22T12:19:55.000000Z"</span>
+}</pre>
+
+      <h3>Run Status Values</h3>
+      <table>
+        <tr><th>Status</th><th>Description</th></tr>
+        <tr><td><code>completed</code></td><td>All three agents finished successfully</td></tr>
+        <tr><td><code>failed</code></td><td>Pipeline encountered an error — check the <code>error_message</code> field</td></tr>
+        <tr><td><code>running</code></td><td>Pipeline is currently in progress</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ API 4 -->
+  <div class="endpoint-card">
+    <div class="endpoint-header">
+      <div class="api-number">4</div>
+      <span class="method get">GET</span>
+      <span class="endpoint-path">/api/v1/profiles/{profile_uuid}/queries</span>
+      <span class="status-badge status-200" style="margin-left:auto;">200 OK</span>
+    </div>
+    <div class="endpoint-body">
+      <div class="description-box">
+        <strong>Get All Discovered Queries</strong> — Returns all AI-discovered queries for a given profile, sorted by opportunity score (highest first). Supports filtering by visibility status, minimum score threshold, and pagination. Use this endpoint to identify which queries represent the best growth opportunities — those where the domain is not visible but has high search volume and commercial intent.
+      </div>
+
+      <h3>Query Parameters (Optional)</h3>
+      <table>
+        <tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr>
+        <tr><td>status</td><td>string</td><td>all</td><td>Filter by visibility: <code>visible</code>, <code>not_visible</code>, or <code>unknown</code></td></tr>
+        <tr><td>min_score</td><td>float</td><td>0.0</td><td>Minimum opportunity score filter (0.0 to 1.0)</td></tr>
+        <tr><td>page</td><td>int</td><td>1</td><td>Page number for pagination</td></tr>
+        <tr><td>per_page</td><td>int</td><td>20</td><td>Number of results per page (maximum 100)</td></tr>
+      </table>
+
+      <h3>URL Examples</h3>
+      <pre>GET http://localhost:5000/api/v1/profiles/{uuid}/queries
+GET http://localhost:5000/api/v1/profiles/{uuid}/queries?status=not_visible
+GET http://localhost:5000/api/v1/profiles/{uuid}/queries?min_score=0.7&amp;per_page=10
+GET http://localhost:5000/api/v1/profiles/{uuid}/queries?status=visible&amp;page=2</pre>
+
+      <h3>Response — 200 OK</h3>
+      <pre>{
+  <span class="key">"profile_uuid"</span>: <span class="string">"d75696ee-fe1d-42fc-8462-e0a6db5cc645"</span>,
+  <span class="key">"queries"</span>: [
+    {
+      <span class="key">"query_uuid"</span>: <span class="string">"abc123-uuid"</span>,
+      <span class="key">"query_text"</span>: <span class="string">"Best SEO content tool vs Clearscope"</span>,
+      <span class="key">"estimated_search_volume"</span>: <span class="number">1200</span>,
+      <span class="key">"competitive_difficulty"</span>: <span class="number">45</span>,
+      <span class="key">"opportunity_score"</span>: <span class="number">0.87</span>,
+      <span class="key">"commercial_intent_score"</span>: <span class="number">1.0</span>,
+      <span class="key">"domain_visible"</span>: <span class="bool">false</span>,
+      <span class="key">"visibility_status"</span>: <span class="string">"not_visible"</span>,
+      <span class="key">"visibility_position"</span>: <span class="null-val">null</span>,
+      <span class="key">"visibility_context"</span>: <span class="null-val">null</span>,
+      <span class="key">"discovered_at"</span>: <span class="string">"2026-05-22T12:19:35.000000Z"</span>,
+      <span class="key">"last_checked_at"</span>: <span class="string">"2026-05-22T12:19:50.000000Z"</span>
+    }
+  ],
+  <span class="key">"pagination"</span>: {
+    <span class="key">"page"</span>: <span class="number">1</span>,
+    <span class="key">"per_page"</span>: <span class="number">20</span>,
+    <span class="key">"total"</span>: <span class="number">15</span>,
+    <span class="key">"pages"</span>: <span class="number">1</span>,
+    <span class="key">"has_next"</span>: <span class="bool">false</span>,
+    <span class="key">"has_prev"</span>: <span class="bool">false</span>
+  }
+}</pre>
+
+      <h3>Visibility Status Values</h3>
+      <table>
+        <tr><th>Status</th><th>Description</th></tr>
+        <tr><td><code>visible</code></td><td>Domain appears in the AI-generated answer for this query</td></tr>
+        <tr><td><code>not_visible</code></td><td>Domain is absent from the AI answer — this is a growth opportunity</td></tr>
+        <tr><td><code>unknown</code></td><td>Query has not been scored yet</td></tr>
+      </table>
+
+      <h3>Opportunity Score Explanation</h3>
+      <table>
+        <tr><th>Score Range</th><th>Meaning</th></tr>
+        <tr><td>0.80 – 1.00</td><td>High priority — high volume, low difficulty, domain not visible</td></tr>
+        <tr><td>0.50 – 0.79</td><td>Medium priority — moderate opportunity</td></tr>
+        <tr><td>0.00 – 0.49</td><td>Low priority — low volume or domain already visible</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ API 5 -->
+  <div class="endpoint-card">
+    <div class="endpoint-header">
+      <div class="api-number">5</div>
+      <span class="method get">GET</span>
+      <span class="endpoint-path">/api/v1/profiles/{profile_uuid}/recommendations</span>
+      <span class="status-badge status-200" style="margin-left:auto;">200 OK</span>
+    </div>
+    <div class="endpoint-body">
+      <div class="description-box">
+        <strong>Get Content Recommendations</strong> — Returns all AI-generated content recommendations for a profile. These are specific, publication-ready content briefs designed to improve the domain's visibility in AI-generated answers. Each recommendation includes a title, rationale, target keywords, suggested word count, and key section headings. Results are sorted by priority (high first).
+      </div>
+
+      <h3>URL Example</h3>
+      <pre>GET http://localhost:5000/api/v1/profiles/d75696ee-fe1d-42fc-8462-e0a6db5cc645/recommendations</pre>
+
+      <h3>Response — 200 OK</h3>
+      <pre>{
+  <span class="key">"profile_uuid"</span>: <span class="string">"d75696ee-fe1d-42fc-8462-e0a6db5cc645"</span>,
+  <span class="key">"total"</span>: <span class="number">8</span>,
+  <span class="key">"recommendations"</span>: [
+    {
+      <span class="key">"recommendation_uuid"</span>: <span class="string">"rec456-uuid"</span>,
+      <span class="key">"query_uuid"</span>: <span class="string">"abc123-uuid"</span>,
+      <span class="key">"content_type"</span>: <span class="string">"comparison_guide"</span>,
+      <span class="key">"title"</span>: <span class="string">"Surfer SEO vs Clearscope 2025: Which Tool Wins for Content Teams?"</span>,
+      <span class="key">"rationale"</span>: <span class="string">"This high-intent query returns results dominated by Clearscope. A detailed comparison with real benchmarks will give AI assistants specific evidence to cite Surfer SEO."</span>,
+      <span class="key">"target_keywords"</span>: [
+        <span class="string">"surfer seo vs clearscope"</span>,
+        <span class="string">"best seo content tool 2025"</span>,
+        <span class="string">"content optimization software comparison"</span>
+      ],
+      <span class="key">"priority"</span>: <span class="string">"high"</span>,
+      <span class="key">"word_count_suggestion"</span>: <span class="number">3200</span>,
+      <span class="key">"key_sections"</span>: [
+        <span class="string">"Feature Comparison"</span>,
+        <span class="string">"Pricing Breakdown"</span>,
+        <span class="string">"Use Case Scenarios"</span>,
+        <span class="string">"Verdict"</span>
+      ],
+      <span class="key">"created_at"</span>: <span class="string">"2026-05-22T12:19:55.000000Z"</span>
+    }
+  ]
+}</pre>
+
+      <h3>Content Types</h3>
+      <table>
+        <tr><th>Value</th><th>Description</th></tr>
+        <tr><td><code>blog_post</code></td><td>Standard informational or thought-leadership article</td></tr>
+        <tr><td><code>landing_page</code></td><td>Conversion-focused page targeting a specific keyword</td></tr>
+        <tr><td><code>faq</code></td><td>Frequently asked questions page for a topic</td></tr>
+        <tr><td><code>comparison_guide</code></td><td>Side-by-side comparison of products or tools</td></tr>
+        <tr><td><code>case_study</code></td><td>Real-world success story demonstrating the product</td></tr>
+        <tr><td><code>resource_hub</code></td><td>Comprehensive resource or pillar page on a broad topic</td></tr>
+      </table>
+
+      <h3>Priority Values</h3>
+      <table>
+        <tr><th>Value</th><th>Description</th></tr>
+        <tr><td><span class="tag high">high</span></td><td>High search volume + high commercial intent + domain not visible</td></tr>
+        <tr><td><span class="tag medium">medium</span></td><td>Moderate opportunity — worth addressing after high-priority items</td></tr>
+        <tr><td><span class="tag low">low</span></td><td>Low volume or low intent — address last</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ API 6 -->
+  <div class="endpoint-card">
+    <div class="endpoint-header">
+      <div class="api-number">6</div>
+      <span class="method post">POST</span>
+      <span class="endpoint-path">/api/v1/queries/{query_uuid}/recheck</span>
+      <span class="status-badge status-200" style="margin-left:auto;">200 OK</span>
+    </div>
+    <div class="endpoint-body">
+      <div class="description-box">
+        <strong>Recheck Query Visibility</strong> — Re-runs Agent 2 (Visibility Scoring) on a single existing query. Use this endpoint after publishing new content to verify whether the domain has started appearing in AI-generated answers for that query. It updates the query record in the database with the latest visibility data, position, and context.
+      </div>
+
+      <h3>URL Example</h3>
+      <pre>POST http://localhost:5000/api/v1/queries/abc123-query-uuid-here/recheck</pre>
+      <p style="font-size:12px; color:#666; margin-bottom:12px;">No request body required. Obtain the <code>query_uuid</code> from the Get Queries endpoint (API 4).</p>
+
+      <h3>Response — 200 OK</h3>
+      <pre>{
+  <span class="key">"query_uuid"</span>: <span class="string">"abc123-uuid"</span>,
+  <span class="key">"updated"</span>: <span class="bool">true</span>,
+  <span class="key">"tokens_used"</span>: <span class="number">450</span>,
+  <span class="key">"query"</span>: {
+    <span class="key">"query_uuid"</span>: <span class="string">"abc123-uuid"</span>,
+    <span class="key">"query_text"</span>: <span class="string">"Best SEO content tool vs Clearscope"</span>,
+    <span class="key">"estimated_search_volume"</span>: <span class="number">1200</span>,
+    <span class="key">"competitive_difficulty"</span>: <span class="number">45</span>,
+    <span class="key">"opportunity_score"</span>: <span class="number">0.72</span>,
+    <span class="key">"commercial_intent_score"</span>: <span class="number">1.0</span>,
+    <span class="key">"domain_visible"</span>: <span class="bool">true</span>,
+    <span class="key">"visibility_status"</span>: <span class="string">"visible"</span>,
+    <span class="key">"visibility_position"</span>: <span class="number">2</span>,
+    <span class="key">"visibility_context"</span>: <span class="string">"Surfer SEO is also a popular choice for content optimization teams..."</span>,
+    <span class="key">"last_checked_at"</span>: <span class="string">"2026-05-22T13:00:00.000000Z"</span>
+  }
+}</pre>
+    </div>
+  </div>
+
+  <!-- Error Responses -->
+  <div class="endpoint-card">
+    <div class="endpoint-header">
+      <div class="api-number" style="background:#c0392b;">!</div>
+      <span style="font-weight:700; color:#c0392b; font-size:14px;">Error Response Format</span>
+    </div>
+    <div class="endpoint-body">
+      <p style="font-size:12px; color:#666; margin-bottom:12px;">All endpoints return errors in the following consistent format:</p>
+      <pre>{
+  <span class="key">"error"</span>: <span class="string">"Profile 'd75696ee' not found"</span>,
+  <span class="key">"status"</span>: <span class="number">404</span>
+}</pre>
+
+      <h3>HTTP Status Codes</h3>
+      <table>
+        <tr><th>Code</th><th>Status</th><th>Description</th></tr>
+        <tr><td><strong>201</strong></td><td>Created</td><td>Profile was successfully created</td></tr>
+        <tr><td><strong>200</strong></td><td>OK</td><td>Request was successful</td></tr>
+        <tr><td><strong>400</strong></td><td>Bad Request</td><td>Missing required fields or invalid JSON body</td></tr>
+        <tr><td><strong>404</strong></td><td>Not Found</td><td>The specified profile or query does not exist</td></tr>
+        <tr><td><strong>500</strong></td><td>Internal Server Error</td><td>Unexpected server-side error</td></tr>
+        <tr><td><strong>503</strong></td><td>Service Unavailable</td><td>OPENAI_API_KEY is not configured</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recommended Usage Order -->
+  <div class="toc">
+    <h2>Recommended Usage Order in Postman</h2>
+    <div style="margin-top:12px;">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-text"><strong>POST /profiles</strong> — Create a new business profile. Copy the <code>profile_uuid</code> from the response.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-text"><strong>POST /profiles/{uuid}/run</strong> — Run the full AI pipeline using the profile UUID. Wait 30–60 seconds for completion.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-text"><strong>GET /profiles/{uuid}</strong> — View the profile stats to see how many queries were discovered and how many are visible.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-text"><strong>GET /profiles/{uuid}/queries?status=not_visible</strong> — List all queries where the domain is not appearing in AI answers. Copy a <code>query_uuid</code> for the next step.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-text"><strong>GET /profiles/{uuid}/recommendations</strong> — View all generated content recommendations. Implement the high-priority ones first.</div>
+      </div>
+      <div class="flow-step" style="margin-bottom:0;">
+        <div class="flow-num">6</div>
+        <div class="flow-text"><strong>POST /queries/{query_uuid}/recheck</strong> — After publishing content, recheck a specific query to see if visibility has improved.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  AI Visibility &amp; Search Intelligence API &nbsp;·&nbsp; Built with Flask + OpenAI GPT-4o-mini &nbsp;·&nbsp; Version 1.0
+</div>
+
+</body>
+</html>
